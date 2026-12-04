@@ -1,0 +1,52 @@
+import WebSocket from "ws";
+import fs from "fs";
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const ver=await fetch("http://127.0.0.1:9222/json/version").then(r=>r.json());
+const ws=new WebSocket(ver.webSocketDebuggerUrl);
+let msgId=0;const pending=new Map();
+ws.on("message",(d)=>{const m=JSON.parse(d.toString());
+  if(m.id&&pending.has(m.id)){const{resolve,reject}=pending.get(m.id);pending.delete(m.id);m.error?reject(new Error(m.error.message)):resolve(m.result);}});
+await new Promise(r=>ws.on("open",r));
+const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++msgId;
+  pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));
+  setTimeout(()=>{if(pending.has(id)){pending.delete(id);reject(new Error("timeout"));}},30000);});
+const existing=await fetch("http://127.0.0.1:9222/json/list").then(r=>r.json());
+for(const t of existing.filter(x=>x.type==="page"&&x.url.includes("127.0.0.1:3000"))) await send("Target.closeTarget",{targetId:t.id}).catch(()=>{});
+const {targetId}=await send("Target.createTarget",{url:"about:blank"});
+const {sessionId}=await send("Target.attachToTarget",{targetId,flatten:true});
+const S=(m,p={})=>send(m,p,sessionId);
+await S("Page.enable");await S("Runtime.enable");
+await S("Page.addScriptToEvaluateOnNewDocument",{source:`window.confirm=()=>true;window.alert=()=>{};indexedDB.deleteDatabase("intelelab-paie");`});
+await S("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+await S("Page.navigate",{url:"http://127.0.0.1:3000/"});
+await sleep(1200);
+const ev=async(expr)=>(await S("Runtime.evaluate",{expression:expr,returnByValue:true,awaitPromise:true})).result.value;
+await ev(`document.querySelector('#login-view input[name=login]').value='admin';document.querySelector('#login-view input[name=pass]').value='admin123';document.querySelector('#login-view form').requestSubmit();`);
+await sleep(1200);
+await ev(`(async()=>{await setActiveClient('c_atlas');go('paie-run');})()`);
+await sleep(700);
+await ev(`payPeriod='${new Date().toISOString().slice(0,7)}';payRunAll();`);
+await sleep(1500);
+const sid=await ev(`(async()=>(await dbAll('payslips')).find(s=>s.matricule==='EMP001').id)()`);
+await ev(`go('payslip-view','${sid}')`);
+await sleep(800);
+// scroller jusqu'au tableau des plafonds et capturer
+await ev(`document.querySelector('h3')?.scrollIntoView();`);
+const pos=await ev(`(async()=>{
+  const h=[...document.querySelectorAll('h3')].find(x=>x.textContent.includes('Indemnités exonérées'));
+  if(!h) return 'NOTFOUND';
+  h.scrollIntoView({block:'start'});
+  window.scrollBy(0,-70);
+  return 'OK';
+})()`);
+console.log("tableau plafonds:",pos);
+const shot=await S("Page.captureScreenshot",{format:"jpeg",quality:60});
+fs.writeFileSync("/home/z/my-project/rea-analysis/app-shots/07b-bulletin-table-plafonds.jpg",Buffer.from(shot.data,"base64"));
+// vérif contenu tableau
+const tbl=await ev(`(async()=>{
+  const h=[...document.querySelectorAll('h3')].find(x=>x.textContent.includes('Indemnités exonérées'));
+  const card=h.closest('.card');
+  return card.textContent.replace(/\\s+/g,' ').slice(0,600);
+})()`);
+console.log("contenu:",tbl);
+process.exit(0);

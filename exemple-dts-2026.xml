@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TraitementEtSalaire xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <identifiantFiscal>40125896</identifiantFiscal>
+  <nom />
+  <prenom />
+  <raisonSociale>Atlas Textile SARL</raisonSociale>
+  <exerciceFiscalDu>2026-01-01</exerciceFiscalDu>
+  <exerciceFiscalAu>2026-12-31</exerciceFiscalAu>
+  <annee>2026</annee>
+  <commune>
+    <code>Casablanca</code>
+  </commune>
+  <adresse>Zone industrielle Sidi Bernoussi, Casablanca</adresse>
+  <numeroCIN></numeroCIN>
+  <numeroCNSS>9876543</numeroCNSS>
+  <numeroCE></numeroCE>
+  <numeroRC>RC 45871</numeroRC>
+  <identifiantTP></identifiantTP>
+  <numeroFax />
+  <numeroTelephone>0522-345678</numeroTelephone>
+  <email>rh@atlastextile.ma</email>
+  <effectifTotal>3</effectifTotal>
+  <nbrPersoPermanent>3</nbrPersoPermanent>
+  <nbrPersoOccasionnel>0</nbrPersoOccasionnel>
+  <nbrStagiaires>0</nbrStagiaires>
+  <totalMtRevenuBrutImposablePP>396440.00</totalMtRevenuBrutImposablePP>
+  <totalMtRevenuNetImposablePP>285942.67</totalMtRevenuNetImposablePP>
+  <totalMtTotalDeductionPP>110497.33</totalMtTotalDeductionPP>
+  <totalMtIrPrelevePP>36165.96</totalMtIrPrelevePP>
+  <totalMtBrutSommesPO>0</totalMtBrutSommesPO>
+  <totalIrPrelevePO>0</totalIrPrelevePO>
+  <totalMtBrutTraitSalaireSTG>0</totalMtBrutTraitSalaireSTG>
+  <totalMtBrutIndemnitesSTG>0</totalMtBrutIndemnitesSTG>
+  <totalMtRetenuesSTG>0</totalMtRetenuesSTG>
+  <totalMtRevenuNetImpSTG>0</totalMtRevenuNetImpSTG>
+  <totalSommePayeRTS>0</totalSommePayeRTS>
+  <totalmtAnuuelRevenuSalarial>0</totalmtAnuuelRevenuSalarial>
+  <totalmtAbondement>0</totalmtAbondement>
+  <montantPermanent>439520.00</montantPermanent>
+  <montantOccasionnel>0</montantOccasionnel>
+  <montantStagiaire>0</montantStagiaire>
+  <listPersonnelPermanent>
+    <PersonnelPermanent>
+      <nom>Alaoui</nom>
+      <prenom>Yasmine</prenom>
+      <adressePersonnelle>12 rue des Fleurs, Casablanca</adressePersonnelle>
+      <numCNI>AB123456</numCNI>
+      <numCNSS>8765432</numCNSS>
+      <ifu></ifu>
+      <numMatricule>EMP001</numMatricule>
+      <mtBrutTraitementSalaire>196800.00</mtBrutTraitementSalaire>
+      <periode>12</periode>
+      <mtExonere>28200.00</mtExonere>
+      <nbrReductions>2</nbrReductions>
+      <mtIndemnite>28200.00</mtIndemnite>
+      <mtAvantages>0.00</mtAvantages>
+      <mtRevenuBrutImposable>196800.00</mtRevenuBrutImposable>
+      <mtFraisProfess>35000.04</mtFraisProfess>
+      <mtCotisationAssur>7673.28</mtCotisationAssur>
+      <mtAutresRetenues>0.00</mtAutresRetenues>
+      <mtRevenuNetImposable>154126.68</mtRevenuNetImposable>
+      <mtTotalDeduction>42673.32</mtTotalDeduction>
+      <irPreleve>29203.08</irPreleve>
+      <refSituationFamiliale><code>M</code></refSituationFamiliale>
+    </PersonnelPermanent>
+    <PersonnelPermanent>
+      <nom>Benjelloun</nom>
+      <prenom>Karim</prenom>
+      <adressePersonnelle>5 av. Hassan II, Rabat</adressePersonnelle>
+      <numCNI>CD234567</numCNI>
+      <numCNSS>8811223</numCNSS>
+      <ifu></ifu>
+      <numMatricule>EMP002</numMatricule>
+      <mtBrutTraitementSalaire>129360.00</mtBrutTraitementSalaire>
+      <periode>12</periode>
+      <mtExonere>8280.00</mtExonere>
+      <nbrReductions>4</nbrReductions>
+      <mtIndemnite>8280.00</mtIndemnite>
+      <mtAvantages>0.00</mtAvantages>
+      <mtRevenuBrutImposable>129360.00</mtRevenuBrutImposable>
+      <mtFraisProfess>32340.00</mtFraisProfess>
+      <mtCotisationAssur>6149.16</mtCotisationAssur>
+      <mtAutresRetenues>0.00</mtAutresRetenues>
+      <mtRevenuNetImposable>90870.84</mtRevenuNetImposable>
+      <mtTotalDeduction>38489.16</mtTotalDeduction>
+      <irPreleve>6861.24</irPreleve>
+      <refSituationFamiliale><code>M</code></refSituationFamiliale>
+    </PersonnelPermanent>
+    <PersonnelPermanent>
+      <nom>Chraibi</nom>
+      <prenom>Salma</prenom>
+      <adressePersonnelle>Lot. Al Massar, Marrakech</adressePersonnelle>
+      <numCNI>EF345678</numCNI>
+      <numCNSS>8833445</numCNSS>
+      <ifu></ifu>
+      <numMatricule>EMP003</numMatricule>
+      <mtBrutTraitementSalaire>70280.00</mtBrutTraitementSalaire>
+      <periode>12</periode>
+      <mtExonere>6600.00</mtExonere>
+      <nbrReductions>0</nbrReductions>
+      <mtIndemnite>6600.00</mtIndemnite>
+      <mtAvantages>0.00</mtAvantages>
+      <mtRevenuBrutImposable>70280.00</mtRevenuBrutImposable>
+      <mtFraisProfess>24598.00</mtFraisProfess>
+      <mtCotisationAssur>4736.85</mtCotisationAssur>
+      <mtAutresRetenues>0.00</mtAutresRetenues>
+      <mtRevenuNetImposable>40945.15</mtRevenuNetImposable>
+      <mtTotalDeduction>29334.85</mtTotalDeduction>
+      <irPreleve>101.64</irPreleve>
+      <refSituationFamiliale><code>C</code></refSituationFamiliale>
+    </PersonnelPermanent>
+  </listPersonnelPermanent>
+  <listPersonnelExonere />
+  <listPersonnelOccasionnel />
+  <listStagiaires />
+  <listDoctorants />
+  <listBeneficiaires />
+  <listBeneficiairesPlanEpargne />
+  <listVersements />
+</TraitementEtSalaire>
